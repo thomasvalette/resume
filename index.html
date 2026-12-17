@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV — Thomas Valette</title>
+<style>
+  :root {
+    --navy: #172b45;
+    --accent: #c05621;
+    --accent-soft: #fbeade;
+    --text: #283747;
+    --muted: #718096;
+    --line: #e4e9ef;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 35px 15px;
+    background: #e9edf2;
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  .page {
+    width: 210mm;
+    max-width: 100%;
+    min-height: 297mm;
+    margin: 0 auto 30px;
+    padding: 40px 46px;
+    background: white;
+    box-shadow: 0 5px 25px #182b4415;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  /* HEADER */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    padding-bottom: 16px;
+    border-bottom: none;
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 55%, var(--accent) 100%);
+  }
+  .name {
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -1.3px;
+    color: var(--navy);
+    font-weight: 750;
+    margin: 0 0 6px;
+  }
+  .role {
+    color: var(--accent);
+    font-size: 13.5px;
+    font-weight: 650;
+    letter-spacing: .3px;
+  }
+  .header .muted { margin: 5px 0 0; }
+  .contact {
+    min-width: 190px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .contact a { color: inherit; text-decoration: none; }
+  /* SECTIONS */
+  section { margin-top: 25px; }
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 15px;
+    color: var(--navy);
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 1.15px;
+    text-transform: uppercase;
+  }
+  .section-title::before {
+    content: "";
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: none;
+  }
+  .section-title::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: var(--line);
+  }
+  .summary {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #435265;
+    text-align: justify;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+  .summary strong { color: var(--navy); }
+  .summary p { margin: 0 0 9px; }
+  .summary p:last-child { margin-bottom: 0; }
+  /* SKILLS */
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 25px;
+  }
+  .skill-label {
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 3px;
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+  }
+  .skill-value {
+    font-size: 12px;
+  }
+  /* EXPERIENCE */
+  .experience {
+    position: relative;
+    padding-left: 18px;
+    border-left: 1px solid #d5e0ea;
+    margin: 0 0 23px 4px;
+  }
+  .experience::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .exp-role {
+    color: var(--navy);
+    font-weight: 750;
+    font-size: 15px;
+  }
+  .exp-date {
+    color: var(--muted);
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .company {
+    margin-top: 2px;
+    margin-bottom: 9px;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 650;
+  }
+  .experience ul {
+    padding-left: 17px;
+    margin: 7px 0 10px;
+  }
+  .experience li {
+    padding-left: 2px;
+    margin-bottom: 5px;
+    color: #526174;
+    line-height: 1.55;
+  }
+  .experience li strong { color: #304258; }
+  .experience li::marker { color: var(--accent); }
+  .tech {
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .tech strong { color: var(--navy); }
+  /* COMPACT EARLIER EXPERIENCE */
+  .earlier {
+    position: relative;
+    padding-left: 18px;
+    border-left: 1px solid #d5e0ea;
+    margin: 0 0 6px 4px;
+  }
+  .earlier::before {
+    content: "";
+    position: absolute;
+    left: -5px;
+    top: 6px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #cbd6e2;
+  }
+  .earlier-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 7px;
+  }
+  .earlier-row:last-child { margin-bottom: 0; }
+  .earlier-row > div:first-child { flex: 1 1 auto; min-width: 0; }
+  .earlier-row > .exp-date { flex: 0 0 auto; }
+  .earlier-title { font-size: 12.5px; color: #304258; }
+  .earlier-title strong { color: var(--navy); font-weight: 700; }
+  .earlier-desc { font-size: 11.5px; color: #617083; line-height: 1.5; }
+  /* BOTTOM GRID */
+  .education {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 8px;
+  }
+  .edu-school {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 1px;
+  }
+  .education strong { color: var(--navy); }
+  .bottom-grid .section-title { margin-bottom: 10px; }
+  .muted { color: var(--muted); font-size: 11px; }
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  @media (max-width: 600px) {
+    body { padding: 0; }
+    .page { padding: 30px 22px; }
+    .header { flex-direction: column; }
+    .contact { text-align: left; }
+    .skills, .bottom-grid { grid-template-columns: 1fr; }
+    .exp-top { flex-direction: column; gap: 0; }
+  }
+  @media print {
+    @page {
+      size: A4;
+      /* margin on the page box (not on .page) so that every printed page,
+         including the second one, gets the same top margin */
+      margin: 40px 46px;
+    }
+    body {
+      background: white;
+      padding: 0;
+    }
+    .page {
+      width: auto;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      box-shadow: none;
+    }
+    .education {
+      break-inside: avoid;
+    }
+    .experience li, .earlier-row, .tech {
+      break-inside: avoid;
+    }
+    .exp-top, .company, .section-title {
+      break-after: avoid;
+    }
+    p, li {
+      orphans: 3;
+      widows: 3;
+    }
+    /* slightly tighter vertical rhythm in print so the CV fits 2 pages */
+    section { margin-top: 22px; }
+    .experience { margin-bottom: 18px; }
+    .experience li { margin-bottom: 4px; }
+    .keep { break-inside: avoid; }
+    .skills { gap: 10px 25px; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <h1 class="name">Thomas VALETTE</h1>
+      <div class="role">
+        INGÉNIEUR LOGICIEL SENIOR</div></div>
+    <div class="contact"><br></div>
+  </header>
+  <!-- PROFILE -->
+  <section><h2 class="section-title">Profil</h2></section>
+  <!-- SKILLS -->
+  <section>
+    <h2 class="section-title">Expertise technique</h2></section>
+  <!-- EXPERIENCE -->
+  <section>
+    <h2 class="section-title">Expériences professionnelles</h2></section>
+  <section class="bottom-grid">
+    <div>
+      <h2 class="section-title">Formation</h2>
+      <div class="education">
+        <div><br></div></div></div>
+  </section>
+</main>
+</body></html>
