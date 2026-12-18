@@ -34,6 +34,14 @@
       background: #f2f5f9;
     }
 
+    @media (max-width: 600px) {
+      #cv-editor-bar {
+        position: static;
+        justify-content: center;
+        padding: 12px 14px;
+      }
+    }
+
     body.dark {
       --navy: #e9eef6;
       --muted: #93a2b6;
@@ -243,17 +251,38 @@
         render(current === 'fr' ? 'en' : 'fr').catch(showError);
       });
 
-      function setDark(dark) {
+      function setDark(dark, persist) {
         document.body.classList.toggle('dark', dark);
         themeBtn.textContent = dark ? '☀️' : '🌙';
-        try { localStorage.setItem('cv-dark', dark ? '1' : '0'); } catch (e) {}
+        if (persist) { try { localStorage.setItem('cv-dark', dark ? '1' : '0'); } catch (e) {} }
       }
-      var dark = false;
-      try { dark = localStorage.getItem('cv-dark') === '1'; } catch (e) {}
-      setDark(dark);
+      // Default to the OS theme (prefers-color-scheme, works on iOS too) until
+      // the visitor picks a side with the button; the manual choice is then
+      // remembered in localStorage — per browser, it does not sync across
+      // devices — and wins over the system theme on future visits.
+      function systemDark() {
+        return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      }
+      function savedDark() {
+        try {
+          var v = localStorage.getItem('cv-dark');
+          return v === '1' ? true : (v === '0' ? false : null);
+        } catch (e) { return null; }
+      }
+      var dark = savedDark();
+      setDark(dark === null ? systemDark() : dark, false);
       themeBtn.addEventListener('click', function () {
-        setDark(!document.body.classList.contains('dark'));
+        setDark(!document.body.classList.contains('dark'), true);
       });
+      // follow OS theme changes live, as long as no manual choice was saved
+      if (window.matchMedia) {
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var onSchemeChange = function (e) {
+          if (savedDark() === null) { setDark(e.matches, false); }
+        };
+        if (mq.addEventListener) { mq.addEventListener('change', onSchemeChange); }
+        else if (mq.addListener) { mq.addListener(onSchemeChange); } // older Safari
+      }
 
       render(detectLang()).catch(showError);
     })();
